@@ -8,7 +8,7 @@ require "ruby_llm/mcp"
 # ========== Ollama helper ==========
 OLLAMA_URL = URI("http://localhost:11434/api/chat")
 
-def ollama_summarize(text, model: "llama3.2:1b")
+def ollama_summarize(text, model: "llama3.2:3b")
   http = Net::HTTP.new(OLLAMA_URL.host, OLLAMA_URL.port)
   req = Net::HTTP::Post.new(OLLAMA_URL)
   req["Content-Type"] = "application/json"
@@ -17,7 +17,7 @@ def ollama_summarize(text, model: "llama3.2:1b")
     messages: [
       {
         role: "user",
-        content: "แสดงข้อมูลproject ออกมาเป็นรายการ:\n\n#{text}"
+        content: "แสดงข้อมูล Project :\n\n#{text}"
       }
     ],
     stream: false
@@ -63,7 +63,7 @@ end
 raw_text = extract_text(result)
 
 puts "\n Raw MCP response:"
-puts raw_text
+# puts raw_text
 
 # ========== Ollama ==========
 summary = ollama_summarize(raw_text)
