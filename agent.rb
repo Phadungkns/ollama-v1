@@ -17,7 +17,7 @@ def ollama_summarize(text, model: "llama3.2:1b")
     messages: [
       {
         role: "user",
-        content: "ใน Banana AI Assistant มี repo และ work item อะไรบ้าง :\n\n#{text}"
+        content: "แสดงข้อมูลproject ออกมาเป็นรายการ:\n\n#{text}"
       }
     ],
     stream: false
